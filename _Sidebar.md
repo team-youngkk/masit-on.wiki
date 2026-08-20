@@ -7,6 +7,7 @@
 - [Business Flow](Business-Flow)
 - [Architecture Decisions](Architecture-Decisions)
 - [API Spec](API-Spec)
+- [AI Workflow](AI-Workflow)
 - [Code Convention](CodeConvention)
 - [Code Convention Examples](Code-Convention-Examples)
 
