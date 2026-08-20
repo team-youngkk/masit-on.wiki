@@ -16,6 +16,7 @@
 <summary>🧩 <b>MVP</b></summary>
 
 - [API Spec](API-Spec-MVP)
+- [ERD](ERD-MVP)
 
 </details>
 
@@ -23,6 +24,7 @@
 <summary>🚀 <b>1차 확장</b></summary>
 
 - [API Spec](API-Spec-1차-확장)
+- [ERD](ERD-1차-확장)
 
 </details>
 
@@ -30,6 +32,7 @@
 <summary>🚀 <b>2차 확장</b></summary>
 
 - [API Spec](API-Spec-2차-확장)
+- [ERD](ERD-2차-확장)
 
 </details>
 
@@ -37,5 +40,6 @@
 <summary>🚀 <b>3차 확장</b></summary>
 
 - [API Spec](API-Spec-3차-확장)
+- [ERD](ERD-3차-확장)
 
 </details>
