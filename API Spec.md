@@ -1,31 +1,107 @@
-# 맛잇온 API 명세 — 개요
+# 맛잇온 API 명세
 
-> 이 페이지는 확정 계약 문서(`docs/05-specs/api/`)를 기준으로 한 요약 명세다. 필드 단위 상세, 오류 코드 전체 목록, 계약 변경 이력은 저장소의 원문 계약 문서를 우선한다. 이 문서와 원문이 다르면 **원문이 우선**이다.
+> 기준 문서: [docs/05-specs/api/README.md](https://github.com/team-youngkk/masit-on/blob/develop/docs/05-specs/api/README.md), [docs/05-specs/api/common/](https://github.com/team-youngkk/masit-on/tree/develop/docs/05-specs/api/common), [API 추적표](https://github.com/team-youngkk/masit-on/blob/develop/docs/05-specs/api-traceability.md)
+> 작성 기준일: 2026-08-20
 
-## 단계별 명세
+---
 
-| 단계 | 문서 | 범위 |
-| --- | --- | --- |
-| MVP | [API Spec MVP](API-Spec-MVP) | 맛집 탐색·상세, 유튜버 기반 탐색, 관리자 데이터·방문관계 등록, 관리자 로그인(통합 로그인 공유) |
-| 1차 확장 | [API Spec 1차 확장](API-Spec-1차-확장) | 회원 가입·인증, 찜·최근 본 맛집, 지도 탐색, 유튜버 상세 |
-| 2차 확장 | [API Spec 2차 확장](API-Spec-2차-확장) | 개인 컬렉션, 인기 맛집, 큐레이션, 사용자 제보·신고, 알림 |
-| 3차 확장 | [API Spec 3차 확장](API-Spec-3차-확장) | 관리자 AI 영상 추출·YouTube Webhook, 자연어 탐색, 맛집 코스 추천 |
+## 0. 개요
 
-## 공통 원칙 (모든 단계 공통)
+유튜버가 방문한 맛집을 지역·음식 종류·유튜버별로 탐색하는 서비스의 API 계약을 정의한다. 현재 유효한 경로·상태·권한 결정은 저장소의 `docs/05-specs/api/` 원문 계약이 기준이며, 이 문서와 원문이 다르면 원문이 우선한다.
 
-- 경계: 공개 조회 `/api`, 회원 개인 자원 `/api/me`, 관리자 명령 `/api/admin`.
-- 응답: 별도 `data` 래퍼 없이 자원 자체를 반환한다. 목록은 `{ items: [...], page: {...} }`, 페이지가 필요 없는 최소 선택 목록은 `{ items: [...] }`만 사용한다. 정상 빈 목록도 `200 OK` + 빈 `items`이며, 존재하지 않는 단일 자원만 `404`다.
-- 페이지: 1-base, `size`는 10/20/50(기본 20).
-- 식별자: 모든 외부 노출 ID는 **불투명 문자열**이다. 클라이언트는 UUID 여부나 생성 규칙을 검증하지 않는다.
-- 오류: 모든 오류 응답은 `code, message, errors[], traceId`를 포함하는 공통 오류 본문을 쓴다. `traceId`는 서버가 생성한다.
-- 인증: `member_account` 단일 계정 원장(`MEMBER`/`ADMIN` role)에서 시작한다. Access Token은 RS256 JWT(30분, 응답 본문/메모리 보관), Refresh Token은 `HttpOnly/Secure/SameSite=Strict` 쿠키(14일)로 Redis에 저장한다. 로그인·재발급·로그아웃·현재사용자 4개 엔드포인트를 회원과 관리자가 공유한다.
-- 날짜·시간: 날짜만은 `YYYY-MM-DD`, 시점은 UTC 오프셋을 포함한 RFC 3339.
-- 좌표: WGS84 십진수(`latitude` -90~90, `longitude` -180~180). 지도 계열 API는 뷰포트·현재위치·반경을 요청/응답 어디에도 포함하지 않는다.
+경로와 필드명은 영문을 사용한다. JSON 필드는 `camelCase`를 쓴다. 구현은 4단계(MVP → 1차 확장 → 2차 확장 → 3차 확장)로 나뉘며, 단계별 엔드포인트 상세는 아래 링크의 하위 문서를 따른다.
 
-원문 계약: [API 계약 개요](../blob/develop/docs/05-specs/api/README.md), [공통 계약 디렉터리](../blob/develop/docs/05-specs/api/common/), [API 추적표](../blob/develop/docs/05-specs/api-traceability.md)
+| 단계 | 문서 |
+| --- | --- |
+| MVP | [API Spec MVP](API-Spec-MVP) |
+| 1차 확장 | [API Spec 1차 확장](API-Spec-1차-확장) |
+| 2차 확장 | [API Spec 2차 확장](API-Spec-2차-확장) |
+| 3차 확장 | [API Spec 3차 확장](API-Spec-3차-확장) |
 
-## 단계 구분 시 주의 사항
+---
 
-- **유튜버 상세**는 맛집 상세와 달리 **1차 확장** 범위다(MVP 맛집 상세와 혼동하지 않는다).
-- **통합 계정·인증**은 하나의 API 문서(`account/member-authentication-api.md`)가 두 단계에 걸쳐 있다. 로그인/재발급/로그아웃/현재사용자 4개는 MVP(관리자 로그인 대체)와 1차 확장(회원 로그인)이 공유하고, 회원가입/이메일인증/비밀번호재설정/탈퇴는 1차 확장에서만 추가된다. 과거 관리자 전용 로그인 문서(`admin/authentication-api.md`)는 `status: superseded`로 현재 유효한 API가 아니다.
-- 지도 탐색은 뷰포트 좌표 기반 조회가 아니라 기존 목록 필터(검색어/자치구/카테고리/유튜버) 기반 지도 표시 API다.
+## 1. Base URL
+
+```text
+공개 조회:      {scheme}://{host}/api/...
+회원 개인 자원:  {scheme}://{host}/api/me/...
+관리자 명령:    {scheme}://{host}/api/admin/...
+외부 Webhook:   {scheme}://{host}/api/webhooks/...
+```
+
+- 경로에 버전(`/v1` 등)을 두지 않는다. `/api`, `/api/me`, `/api/admin` 세 경계로만 구분한다.
+- host와 port는 배포 환경 설정으로 관리한다.
+
+---
+
+## 2. 인증 방식 (Spring Security + JWT)
+
+| 항목 | 값 |
+| --- | --- |
+| 인증 프로토콜 | JWT (Spring Security) |
+| 계정 원장 | `member_account` 단일 테이블. 회원·관리자를 역할 선택 없이 같은 로그인 API로 인증하고 서버가 `role`로 권한을 결정 |
+| 서명 알고리즘 | RS256 |
+| Access Token | 유효기간 **30분**, 응답 본문 + 브라우저 메모리 보관(localStorage 금지), `Authorization: Bearer <token>` 헤더 전달 |
+| Refresh Token | 유효기간 **14일**, `HttpOnly; Secure; SameSite=Strict` 쿠키(`__Secure-masiton-refresh`)로 전달, Redis `auth:session:`에 저장 |
+| 세션 상한 | `MEMBER` 최대 3개, `ADMIN` 최대 1개 동시 세션 |
+| 재사용 탐지 | Refresh Token 재사용 탐지 시 해당 Token family 전체 폐기 |
+| 기본 원칙 | **기본 거부(deny-by-default)**. 공개 GET 3종(`/api/restaurants`, `/api/creators`, `/api/restaurants/{id}`)만 무인증이고 나머지는 정의된 인증·권한을 요구 |
+| 신뢰 경계 | 프론트 RBAC는 편의 기능일 뿐 최종 인가는 Spring Security가 수행 |
+
+**계정 역할 `member_account.role`:** `MEMBER`(일반 회원, 가입 기본값) / `ADMIN`(관리자, MVP부터 존재하는 단일 관리 역할).
+
+로그인 `POST /api/auth/tokens`, 재발급 `POST /api/auth/tokens/refresh`, 로그아웃 `DELETE /api/auth/tokens`, 현재 사용자 `GET /api/me` 4개 엔드포인트를 회원과 관리자가 공유한다(단계별 상세는 [MVP](API-Spec-MVP), [1차 확장](API-Spec-1차-확장) 참고).
+
+---
+
+## 3. 공통 응답 포맷
+
+원칙: *"성공/실패 응답에는 클라이언트에 필요한 값만 유지"*, *"HTTP 상태 코드로 성공/실패를 표현하고 본문에 의미를 중복하지 않는다"*. 별도 `data`/`success` 래퍼를 두지 않고 자원 자체를 반환한다.
+
+### 성공 응답
+
+```json
+{ "id": "9f5a...", "name": "성수동 스시집" }
+```
+
+- 단일 자원은 객체 그대로, 생성은 `201` + 생성된 자원.
+- 빈 문자열은 유효값이 아니며 `null`은 "미등록"을 의미한다.
+
+### 공통 에러 포맷
+
+```json
+{
+  "code": "RESTAURANT_NOT_FOUND",
+  "message": "요청한 맛집을 찾을 수 없습니다.",
+  "errors": [],
+  "resource": null,
+  "traceId": "01K123ABC456DEF789GHJKMNPQ"
+}
+```
+
+- `code`는 안정적인 서비스 오류 코드, `errors[]`는 필드 단위 상세 검증 오류(없으면 `[]`).
+- `resource`는 관리자 중복 등록 오류에서 기존 자원을 재참조할 때만 채운다.
+- `traceId`는 서버가 요청마다 생성하며 모든 오류 응답에 포함한다.
+
+### 공통 HTTP 상태 코드
+
+| 상태 | 의미 |
+| --- | --- |
+| 200 OK | 조회/일반 처리 성공(빈 목록 포함) |
+| 201 Created | 리소스 생성 성공(맛집·유튜버·영상·방문관계 등록 등) |
+| 202 Accepted | 비동기 접수(회원가입, AI 영상 추출 요청 등) |
+| 400 Bad Request | 요청 형식, 필수값, 식별자·필드 값 검증 실패 |
+| 401 Unauthorized | 미인증, 만료·위조 토큰 |
+| 403 Forbidden | 인증됐으나 권한(ADMIN 등) 없음 |
+| 404 Not Found | 리소스 없음(`*_NOT_FOUND`) |
+| 409 Conflict | 중복 등록, 동시성 충돌, 상태 상한 초과 |
+| 422 Unprocessable Entity | 입력 구조는 맞으나 비즈니스 규칙 위반(채널 불일치, 30km 초과 등) |
+| 429 Too Many Requests | 일일 제보·신고 상한 등 요청 빈도 제한 |
+| 502 Bad Gateway | 외부 API(Kakao/YouTube/Gemini) 필수 확인 실패 |
+| 503 Service Unavailable | 인증 관련 Redis 장애 등 Fail-Closed 거절 |
+
+### 페이지네이션
+
+- 요청: `page`(1-base, 기본 1), `size`(10/20/50, 기본 20).
+- 응답: `page.number/size/totalElements/totalPages/hasNext`.
+- 목록 응답은 `{ "items": [...], "page": {...} }`, 페이지가 필요 없는 최소 선택 목록은 `{ "items": [...] }`.
