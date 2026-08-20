@@ -58,7 +58,13 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
       "remainingVisitedByCount": 0
     }
   ],
-  "page": { "number": 1, "size": 20, "totalElements": 45, "totalPages": 3, "hasNext": true }
+  "page": {
+    "number": 1,
+    "size": 20,
+    "totalElements": 45,
+    "totalPages": 3,
+    "hasNext": true
+  }
 }
 ```
 
@@ -79,7 +85,11 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
 - **Response 성공** `200 OK`
 
 ```json
-{ "items": [ { "id": "b7e1...", "channelName": "성수맛집TV" } ] }
+{
+  "items": [
+    { "id": "b7e1...", "channelName": "성수맛집TV" }
+  ]
+}
 ```
 
 - **Response 실패:** 없음(빈 목록도 `200` + `items: []`).
@@ -108,12 +118,29 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
   "id": "9f5a2c1e-...",
   "name": "성수동 스시집",
   "category": "일식",
-  "address": { "roadAddress": "서울특별시 성동구 성수이로 10", "detailAddress": "2층" },
+  "address": {
+    "roadAddress": "서울특별시 성동구 성수이로 10",
+    "detailAddress": "2층"
+  },
   "phoneNumber": "02-123-4567",
   "kakaoPlaceUrl": "https://place.map.kakao.com/12345",
   "contentStatus": "AVAILABLE",
-  "visitedBy": [ { "id": "b7e1...", "channelName": "성수맛집TV", "channelUrl": "https://youtube.com/@sungsoo" } ],
-  "videos": [ { "id": "3d21...", "title": "성수동 스시 오마카세", "thumbnailUrl": "https://img.youtube.com/vi/abc/hqdefault.jpg", "channelName": "성수맛집TV", "sourceUrl": "https://youtube.com/watch?v=abc" } ]
+  "visitedBy": [
+    {
+      "id": "b7e1...",
+      "channelName": "성수맛집TV",
+      "channelUrl": "https://youtube.com/@sungsoo"
+    }
+  ],
+  "videos": [
+    {
+      "id": "3d21...",
+      "title": "성수동 스시 오마카세",
+      "thumbnailUrl": "https://img.youtube.com/vi/abc/hqdefault.jpg",
+      "channelName": "성수맛집TV",
+      "sourceUrl": "https://youtube.com/watch?v=abc"
+    }
+  ]
 }
 ```
 
@@ -142,7 +169,12 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
 - **Response 성공** `200 OK` — Access Token은 본문, Refresh Token은 `Set-Cookie: __Secure-masiton-refresh=...; HttpOnly; Secure; SameSite=Strict`.
 
 ```json
-{ "accessToken": "eyJhbGciOiJSUzI1Ni...", "tokenType": "Bearer", "expiresIn": 1800, "role": "ADMIN" }
+{
+  "accessToken": "eyJhbGciOiJSUzI1Ni...",
+  "tokenType": "Bearer",
+  "expiresIn": 1800,
+  "role": "ADMIN"
+}
 ```
 
 - **Response 실패:** `401 AUTHENTICATION_REQUIRED` — 이메일/비밀번호 불일치.
@@ -171,7 +203,11 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
 - **Response 성공** `200 OK`
 
 ```json
-{ "id": "a1b2...", "email": "admin@masiton.test", "role": "ADMIN" }
+{
+  "id": "a1b2...",
+  "email": "admin@masiton.test",
+  "role": "ADMIN"
+}
 ```
 
 - **Response 실패:** `401 AUTHENTICATION_REQUIRED`.
@@ -190,7 +226,17 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
 - **Response 성공** `200 OK`
 
 ```json
-{ "items": [ { "placeName": "성수동 스시집", "kakaoPlaceUrl": "https://place.map.kakao.com/12345", "roadAddress": "서울특별시 성동구 성수이로 10", "phoneNumber": "02-123-4567", "district": "성동구" } ] }
+{
+  "items": [
+    {
+      "placeName": "성수동 스시집",
+      "kakaoPlaceUrl": "https://place.map.kakao.com/12345",
+      "roadAddress": "서울특별시 성동구 성수이로 10",
+      "phoneNumber": "02-123-4567",
+      "district": "성동구"
+    }
+  ]
+}
 ```
 
 ### 6.2 맛집 등록 미리보기
@@ -201,7 +247,10 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
 - **Response 성공** `200 OK`
 
 ```json
-{ "decision": "READY", "confirmationToken": "01K...token" }
+{
+  "decision": "READY",
+  "confirmationToken": "01K...token"
+}
 ```
 
 - **Response 실패:** `409 IDENTITY_VERIFICATION_REQUIRED`(`decision: REVIEW_REQUIRED`), `409 DUPLICATE_RESTAURANT`(`decision: DUPLICATE`).
@@ -257,7 +306,12 @@ MVP는 인증 없이 쓰는 공개 탐색·상세 조회, 그리고 관리자 �
 - **Response 성공** `201 Created`
 
 ```json
-{ "id": "c9d3...", "restaurantId": "9f5a...", "creatorId": "b7e1...", "videoId": "3d21..." }
+{
+  "id": "c9d3...",
+  "restaurantId": "9f5a...",
+  "creatorId": "b7e1...",
+  "videoId": "3d21..."
+}
 ```
 
 - **Response 실패:** `404 RESTAURANT_NOT_FOUND` / `CREATOR_NOT_FOUND` / `VIDEO_NOT_FOUND`, `422 REFERENCE_NOT_PUBLIC`(비공개 참조), `422`(영상-유튜버 채널 불일치), `409 DUPLICATE_VISIT_RELATIONSHIP`.

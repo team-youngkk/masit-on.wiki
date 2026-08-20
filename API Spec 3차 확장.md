@@ -80,8 +80,26 @@
 
 ```json
 {
-  "interpretation": { "status": "APPLIED", "appliedConditions": { "district": "성동구", "category": "일식" }, "ignoredConditions": [], "conflicts": [], "parserVersion": "p1-2026-08" },
-  "results": { "items": [ ], "page": { "number": 1, "size": 20, "totalElements": 0, "totalPages": 0, "hasNext": false } }
+  "interpretation": {
+    "status": "APPLIED",
+    "appliedConditions": {
+      "district": "성동구",
+      "category": "일식"
+    },
+    "ignoredConditions": [],
+    "conflicts": [],
+    "parserVersion": "p1-2026-08"
+  },
+  "results": {
+    "items": [],
+    "page": {
+      "number": 1,
+      "size": 20,
+      "totalElements": 0,
+      "totalPages": 0,
+      "hasNext": false
+    }
+  }
 }
 ```
 
@@ -107,8 +125,28 @@
 ```json
 {
   "status": "SUCCEEDED",
-  "restaurants": [ { "sequence": 1, "restaurantId": "9f5a...", "name": "성수동 스시집", "role": "START", "coordinate": { "latitude": 37.544512, "longitude": 127.055991 } } ],
-  "segments": [ { "from": "9f5a...", "to": "b1c2...", "distanceMeters": 850, "durationSeconds": 600, "shapeStatus": "AVAILABLE", "path": [ ] } ],
+  "restaurants": [
+    {
+      "sequence": 1,
+      "restaurantId": "9f5a...",
+      "name": "성수동 스시집",
+      "role": "START",
+      "coordinate": {
+        "latitude": 37.544512,
+        "longitude": 127.055991
+      }
+    }
+  ],
+  "segments": [
+    {
+      "from": "9f5a...",
+      "to": "b1c2...",
+      "distanceMeters": 850,
+      "durationSeconds": 600,
+      "shapeStatus": "AVAILABLE",
+      "path": []
+    }
+  ],
   "totalDistanceMeters": 850,
   "totalDurationSeconds": 600,
   "expiresAt": "2026-08-20T12:05:00Z"

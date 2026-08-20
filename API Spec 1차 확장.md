@@ -86,7 +86,10 @@
 - **Response 성공** `200 OK`
 
 ```json
-{ "restaurantId": "9f5a...", "favorited": true }
+{
+  "restaurantId": "9f5a...",
+  "favorited": true
+}
 ```
 
 - **Response 실패:** `404 RESTAURANT_NOT_FOUND`.
@@ -100,8 +103,24 @@
 
 ```json
 {
-  "items": [ { "restaurant": { "id": "9f5a...", "name": "성수동 스시집", "district": "성동구", "category": "일식" }, "favoritedAt": "2026-08-01T09:00:00Z" } ],
-  "page": { "number": 1, "size": 20, "totalElements": 1, "totalPages": 1, "hasNext": false }
+  "items": [
+    {
+      "restaurant": {
+        "id": "9f5a...",
+        "name": "성수동 스시집",
+        "district": "성동구",
+        "category": "일식"
+      },
+      "favoritedAt": "2026-08-01T09:00:00Z"
+    }
+  ],
+  "page": {
+    "number": 1,
+    "size": 20,
+    "totalElements": 1,
+    "totalPages": 1,
+    "hasNext": false
+  }
 }
 ```
 
@@ -130,7 +149,18 @@
 {
   "resultStatus": "AVAILABLE",
   "limit": 200,
-  "items": [ { "id": "9f5a...", "name": "성수동 스시집", "category": "일식", "addressSummary": "서울특별시 성동구", "coordinate": { "latitude": 37.544512, "longitude": 127.055991 } } ]
+  "items": [
+    {
+      "id": "9f5a...",
+      "name": "성수동 스시집",
+      "category": "일식",
+      "addressSummary": "서울특별시 성동구",
+      "coordinate": {
+        "latitude": 37.544512,
+        "longitude": 127.055991
+      }
+    }
+  ]
 }
 ```
 
@@ -152,7 +182,14 @@
 - **Response 성공** `200 OK`
 
 ```json
-{ "id": "b7e1...", "channelName": "성수맛집TV", "profileImageUrl": "https://.../channel.jpg", "description": "성수동 맛집 전문", "handle": "@sungsoo", "channelUrl": "https://youtube.com/@sungsoo" }
+{
+  "id": "b7e1...",
+  "channelName": "성수맛집TV",
+  "profileImageUrl": "https://.../channel.jpg",
+  "description": "성수동 맛집 전문",
+  "handle": "@sungsoo",
+  "channelUrl": "https://youtube.com/@sungsoo"
+}
 ```
 
 ### 5.2 유튜버 방문 맛집 목록

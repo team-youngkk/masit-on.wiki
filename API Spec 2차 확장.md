@@ -51,7 +51,15 @@
 - **Response 성공** `200 OK`
 
 ```json
-{ "items": [ { "collectionId": "c1a2...", "name": "성수동 데이트 코스", "status": "AVAILABLE" } ] }
+{
+  "items": [
+    {
+      "collectionId": "c1a2...",
+      "name": "성수동 데이트 코스",
+      "status": "AVAILABLE"
+    }
+  ]
+}
 ```
 
 > `status` 값: `AVAILABLE`, `ALREADY_INCLUDED`, `LIMIT_REACHED`. 컬렉션 내 직접 순서 변경은 승인 범위가 아니므로 제공하지 않는다.
@@ -69,7 +77,17 @@
 - **Response 성공** `200 OK`
 
 ```json
-{ "items": [ { "id": "9f5a...", "name": "성수동 스시집", "district": "성동구", "category": "일식", "favoriteCount": 42 } ] }
+{
+  "items": [
+    {
+      "id": "9f5a...",
+      "name": "성수동 스시집",
+      "district": "성동구",
+      "category": "일식",
+      "favoriteCount": 42
+    }
+  ]
+}
 ```
 
 ---
@@ -137,7 +155,18 @@
 - **Response 성공** `200 OK`
 
 ```json
-{ "items": [ { "id": "n1a2...", "type": "SUBMISSION_STATUS_CHANGED", "message": "제보가 반영되었습니다.", "readAt": null, "createdAt": "2026-08-10T09:00:00Z" } ], "unreadCount": 1 }
+{
+  "items": [
+    {
+      "id": "n1a2...",
+      "type": "SUBMISSION_STATUS_CHANGED",
+      "message": "제보가 반영되었습니다.",
+      "readAt": null,
+      "createdAt": "2026-08-10T09:00:00Z"
+    }
+  ],
+  "unreadCount": 1
+}
 ```
 
 ### 6.2 읽음 처리
