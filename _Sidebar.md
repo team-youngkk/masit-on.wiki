@@ -1,17 +1,41 @@
 ### 🏠 [Home](Home)
 
 <details open>
-<summary>📦 <b>1차 MVP</b></summary>
+<summary>📦 <b>COMMON</b></summary>
 
 - [Requirements](Requirements)
 - [Business Flow](Business-Flow)
 - [Architecture Decisions](Architecture-Decisions)
 - [API Spec](API-Spec)
-  - [MVP](API-Spec-MVP)
-  - [1차 확장](API-Spec-1차-확장)
-  - [2차 확장](API-Spec-2차-확장)
-  - [3차 확장](API-Spec-3차-확장)
 - [Code Convention](CodeConvention)
 - [Code Convention Examples](Code-Convention-Examples)
+
+</details>
+
+<details open>
+<summary>🧩 <b>MVP</b></summary>
+
+- [API Spec](API-Spec-MVP)
+
+</details>
+
+<details open>
+<summary>🚀 <b>1차 확장</b></summary>
+
+- [API Spec](API-Spec-1차-확장)
+
+</details>
+
+<details open>
+<summary>🚀 <b>2차 확장</b></summary>
+
+- [API Spec](API-Spec-2차-확장)
+
+</details>
+
+<details open>
+<summary>🚀 <b>3차 확장</b></summary>
+
+- [API Spec](API-Spec-3차-확장)
 
 </details>
